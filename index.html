@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f6f7f4">
+  <meta name="description" content="Guía de Navidad en Oporto. Planning, restaurantes y rutas en el móvil.">
+  <title>Oporto en Navidad</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="shell top-inner">
+      <a class="brand" href="#plan" aria-label="Oporto en Navidad, inicio"><span aria-hidden="true">✦</span> Oporto <i>en Navidad</i></a>
+      <button id="share" type="button" class="button share">Compartir</button>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="title">
+      <img src="porto.webp" alt="Puente de Don Luis I sobre el Duero al atardecer" width="1120" height="600" fetchpriority="high">
+      <div class="hero-copy">
+        <p class="dates">5–8 diciembre 2026</p>
+        <h1 id="title">Oporto <em>en Navidad</em></h1>
+      </div>
+    </section>
+    <nav class="tabs" aria-label="Secciones de la guía">
+      <a href="#plan" data-tab="plan">Planning</a>
+      <a href="#descubrir" data-tab="descubrir">Descubrir</a>
+      <a href="#mapa" data-tab="mapa">Mapa</a>
+      <a href="#contactos" data-tab="contactos">Contactos</a>
+    </nav>
+    <div class="layout">
+      <div class="content">
+        <section id="plan" class="view" aria-labelledby="plan-title">
+          <div class="section-head"><h2 id="plan-title">El planning</h2><p>Hora local · una hora menos que en Salamanca</p></div>
+          <div class="days" id="days" aria-label="Elegir día"></div>
+          <div id="agenda"></div>
+        </section>
+        <section id="descubrir" class="view" aria-labelledby="discover-title" hidden>
+          <div class="section-head"><h2 id="discover-title">Descubrir Oporto</h2><p>Eventos del 5 al 8 de diciembre y sitios para visitar.</p></div>
+          <div class="filters">
+            <label for="discover-search">Buscar eventos y sitios</label>
+            <input id="discover-search" type="search" placeholder="Papá Noel, pizza, Lello…" autocomplete="off">
+            <div class="filter-options">
+              <div><label for="discover-day">Día</label><select id="discover-day"><option value="">Cualquier día</option></select></div>
+              <div><label for="discover-kind">Tipo</label><select id="discover-kind"><option value="">Todos los tipos</option></select></div>
+              <label class="check" for="discover-free"><input type="checkbox" id="discover-free"> Solo gratis</label>
+            </div>
+          </div>
+          <div class="result-meta">
+            <p id="discover-count" role="status"></p>
+            <button type="button" class="text-button" id="discover-reset" hidden>Limpiar filtros</button>
+          </div>
+          <div id="discover-results" class="discover-results"></div>
+          <div class="official-agenda"><a href="https://www.agenda-porto.pt/ciclo/programacao-de-natal-do-porto-1795080589720/" target="_blank" rel="noopener">Consultar la agenda municipal completa</a></div>
+        </section>
+        <section id="mapa" class="view" aria-labelledby="map-title" hidden>
+          <div class="section-head"><h2 id="map-title">Mapa y rutas</h2><p>Elige un sitio para verlo en el mapa o abrir el GPS.</p></div>
+          <div class="map-panel">
+            <label for="map-place">Ubicación</label>
+            <select id="map-place"></select>
+            <iframe id="map-frame" title="Mapa de Oporto" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe>
+            <p id="map-address"></p>
+            <div class="actions" id="map-actions"></div>
+          </div>
+          <h3 class="subheading">Rutas recomendadas</h3>
+          <div id="routes"></div>
+          <h3 class="subheading">Todos los sitios</h3>
+          <div id="places"></div>
+        </section>
+        <section id="contactos" class="view" aria-labelledby="contact-title" hidden>
+          <div class="section-head"><h2 id="contact-title">Contactos y reservas</h2><p>Restaurantes para comer. Las cenas son en el apartamento.</p></div>
+          <div id="contacts"></div>
+        </section>
+      </div>
+      <aside class="aside" aria-label="Alojamiento y accesos rápidos">
+        <section class="home card">
+          <span class="home-icon" aria-hidden="true">⌂</span>
+          <h2>El apartamento</h2>
+          <p><strong>Central Porto Haven</strong><br>Rua do Bonjardim 810, Oporto</p>
+          <p class="small">Entrada desde las 16:00 · Salida hasta las 11:00</p>
+          <div class="actions">
+            <a class="button primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua+do+Bonjardim+810%2C+Porto&amp;travelmode=walking&amp;dir_action=navigate" data-gps="casa" data-mode="walking">GPS a pie</a>
+            <a class="button" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua+do+Bonjardim+810%2C+Porto&amp;travelmode=driving&amp;dir_action=navigate" data-gps="casa" data-mode="driving">En coche</a>
+          </div>
+          <details class="gps-help">
+            <summary>Si el GPS no se abre</summary>
+            <div class="actions">
+              <a class="button" href="https://maps.apple.com/directions?destination=Rua+do+Bonjardim+810%2C+Porto&amp;mode=walking&amp;avoid=stairs" data-gps="casa" data-mode="walking" data-provider="apple">Abrir en Apple Maps</a>
+              <a class="button" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua+do+Bonjardim+810%2C+Porto&amp;travelmode=walking&amp;dir_action=navigate" data-gps="casa" data-mode="walking" data-provider="google">Abrir en Google Maps</a>
+            </div>
+            <p class="small">Si lo abriste dentro de otra app, abre la guía en Safari o Chrome y permite el acceso a tu ubicación en Mapas.</p>
+          </details>
+          <a class="text-link" href="https://www.booking.com/hotel/pt/b-haven-with-terrace-porto-velho-apt.es.html" target="_blank" rel="noopener">Ficha del alojamiento</a>
+        </section>
+        <section class="card shortcuts">
+          <h2>A mano</h2>
+          <a href="#mapa/silo" data-place="silo"><span>Parking SiloAuto</span><small>24 h · bono 72 h por 50 €</small></a>
+          <a href="#mapa" data-place="froiz"><span>Compra en Froiz</span><small>Sábado 09:00–22:00</small></a>
+          <a href="#mapa" data-place="sensorial"><span>Sala de regulación sensorial</span><small>Largo do Amor de Perdição</small></a>
+        </section>
+        <section class="card preferences">
+          <label for="provider">Abrir el GPS con</label>
+          <select id="provider"><option value="google">Google Maps</option><option value="apple">Apple Maps</option></select>
+        </section>
+      </aside>
+    </div>
+    <noscript><p>Activa JavaScript para consultar el planning, el mapa y los contactos. Los accesos al apartamento están disponibles arriba y abajo.</p></noscript>
+    <footer><a href="https://www.agenda-porto.pt/page/natal-no-porto-2026/" target="_blank" rel="noopener">Programa oficial de Navidad</a><a href="https://commons.wikimedia.org/wiki/File:Porto_Cityscapes_-_PortoCityscapes5667.jpg" target="_blank" rel="noopener">Foto de lumoplank · CC0</a></footer>
+  </main>
+  <div class="dock" aria-label="Accesos rápidos">
+    <div>
+      <a class="button primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua+do+Bonjardim+810%2C+Porto&amp;travelmode=walking&amp;dir_action=navigate" data-gps="casa" data-mode="walking"><span aria-hidden="true">⌂</span> Volver a casa</a>
+      <a class="button" href="https://www.google.com/maps/dir/?api=1&amp;destination=Parque+SiloAuto%2C+Porto&amp;travelmode=driving&amp;dir_action=navigate" data-gps="silo" data-mode="driving">GPS parking</a>
+    </div>
+  </div>
+  <p id="notice" role="status" hidden></p>
+</body>
+</html>
