@@ -32,6 +32,9 @@ const places = {
   descobrimentos: {name:"World of Discoveries", address:"Rua de Miragaia 106, Porto", phone:"+351 220 439 770", source:"https://www.worldofdiscoveries.com/contacto/?lang=es"},
   tranvia: {name:"Tranvía histórico · parada Infante", address:"Elétrico 1 Infante, Rua do Infante Dom Henrique, Porto", source:"https://stcp.pt/uploads/alteracoes-de-servico/1_Horarios_sentido_PasseioAlegre.pdf"},
   guedes: {name:"Casa Guedes Rooftop", address:"Praça dos Poveiros 76, Porto", source:"https://casaguedes.pt/espacos/"},
+  tourLiberdade: {name:"Estatua de Pedro IV", address:"Monumento a Dom Pedro IV, Praça da Liberdade, Porto", reserve:"https://www.portowalkers.pt/free-tour-oporto", note:"Porto Walkers · paraguas rojo. Llega 10 minutos antes."},
+  tourVandoma: {name:"Calçada de Vandoma · muralla primitiva", address:"Muralha Primitiva, Calçada de Vandoma, Porto", reserve:"https://www.oporto.es/actividades/free-tour-oporto/", note:"Nómadas · el bono indica cómo reconocer al guía."},
+  tourBatalha: {name:"Praça da Batalha · punto de encuentro", address:"Praça da Batalha, Rua de Augusto Rosa, Porto", reserve:"https://www.viabam.com/es/oporto/tours/free-tour-ribeira-oporto-OPO00477", note:"Paseando por Europa · bandera verde azulada."},
   puente: {name:"Puente de Don Luis I · acceso superior", address:"Avenida Vimara Peres, Porto", gps:"Ponte Luís I, Avenida Vimara Peres, Porto"}
 };
 
@@ -75,6 +78,7 @@ const types = {
   espectaculo: "Espectáculos",
   visitar: "Visitas y paseos",
   barcos: "Paseos en barco",
+  tours: "Free tours",
   comer: "Comer y comprar"
 };
 
@@ -147,15 +151,24 @@ function renderDiscovery() {
   }).join("") : '<p>No hay resultados con esos filtros. Prueba otro término o día.</p>';
 }
 
+const tourPayment = "Reserva a 0 € · aportación libre al guía al terminar";
+const freeTours = [
+  {group:"tours", place:"tourLiberdade", title:"Oporto clásico · Porto Walkers", hours:"Horario publicado · 10:45 · unas 3 h · español", times:"10:45", cost:tourPayment, desc:"Encuentro en Praça da Liberdade, junto a la estatua de Pedro IV. Paraguas rojo. Pasa por São Bento, la Sé y Ribeira.", hint:"Es el más largo. Si vais con carrito, consultad el tramo de Barredo y si se puede completar sin escaleras.", bookingLabel:"Ver plazas y reservar"},
+  {group:"tours", place:"tourVandoma", title:"Oporto esencial · Nómadas", hours:"Horarios publicados · 10:15, 11:15 y 16:15 · español", times:"10:15, 11:15 y 16:15", cost:tourPayment, desc:"Encuentro en Calçada de Vandoma, junto a la muralla. Pasa por São Bento y Bolhão y termina cerca de Clérigos.", hint:"La descripción anuncia unas 2 h 30 min, aunque la cabecera de la ficha indica otra duración. Confirma la duración y la hora en el bono. Las 10:15 del domingo encajan antes de la cabalgata, si hay plaza.", bookingLabel:"Ver plazas y reservar"},
+  {group:"tours", place:"tourBatalha", title:"Ribeira y casco antiguo · Paseando por Europa", hours:"Horarios publicados · 11:00 y 16:30 · 2 h 30 min · español", times:"11:00 y 16:30", cost:tourPayment, desc:"Encuentro en Praça da Batalha. Busca la bandera verde azulada. Baja desde la ciudad alta hacia la Ribeira.", hint:"Hay bajadas y adoquines. Si queréis hacer el crucero después, elegid la mañana y confirmad el embarque de la tarde.", bookingLabel:"Ver plazas y reservar"}
+];
+
 const visitCategories = {
   todos: "Todo",
   barcos: "Barcos",
+  tours: "Free tours",
   iconos: "Imprescindibles",
   familia: "Con niños",
   comer: "Petiscos"
 };
 
 const visits = [
+  ...freeTours,
   {group:"barcos", place:"barcoRibeira", title:"Crucero de los Seis Puentes · Ribeira", hours:"Invierno · 10:00–12:00 y 14:00–16:00 · cada 30 min", cost:"50 min · 20 € adulto · 10 € de 4 a 12 · hasta 3 años gratis", desc:"La salida más directa desde el apartamento. El barco rabelo regresa al mismo muelle. Calcula 22–26 min a pie hasta la Ribeira.", hint:"Para el domingo 6, encaja la salida de las 10:30 en lugar del teatro, con margen para la comida y la cabalgata. Confirma la hora y si hay que plegar el carrito. El bono del operador que publica estos horarios se canjea en el muelle, sujeto a plazas.", bookingLabel:"Ver horarios y reservar", info:"https://www.cruzeiros-douro.pt/en/departures-from-porto/6-bridges-cruise"},
   {group:"barcos", place:"barcoGaia", title:"Crucero de los Seis Puentes · Gaia", hours:"Invierno · 10:00–12:00 y 14:00–16:00 · cada 30 min", cost:"50 min · 18 € adulto · 9 € de 4 a 12 · hasta 3 años gratis", desc:"El mismo tipo de paseo desde la otra orilla, útil si ya estáis en Gaia. El bono se canjea en el muelle y la hora queda sujeta a plazas.", hint:"Desde el tablero superior del puente, podéis bajar desde Jardim do Morro en el teleférico. Mirad en el bono el puesto de embarque exacto.", bookingLabel:"Ver horarios y reservar"},
   {group:"iconos", place:"bento", hours:"Vestíbulo de la estación · visita breve", cost:"Gratis · 13 min a pie", desc:"Los murales de azulejos están en el vestíbulo. Con niños, es una parada fácil para mirar los dibujos y seguir hacia la Sé."},
@@ -173,6 +186,16 @@ const visits = [
   {group:"comer", place:"guedes", title:"Bolinhos de bacalao en Casa Guedes Rooftop", hours:"Desde las 12:00 · cocina hasta las 23:00", cost:"Por orden de llegada", desc:"Parada de mediodía para probar bolinhos de bacalao, rissóis de pernil o croquetas, en la Praça dos Poveiros.", hint:"Para una comida con mesa asegurada, mantened la reserva en Brasão."}
 ];
 
+const discoverTours = freeTours.map(tour => ({
+  kind:"tours",
+  place:tour.place,
+  title:tour.title,
+  desc:tour.desc,
+  aliases:"free tour freetour visita guiada español propina aportación libre guía a pie",
+  when:{5:tour.times,6:tour.times,7:tour.times,8:tour.times}
+}));
+discovery.push(...discoverTours);
+
 let selectedVisitCategory = "todos";
 
 function renderVisits() {
@@ -181,7 +204,10 @@ function renderVisits() {
     button.setAttribute("aria-pressed", button.dataset.visit === selectedVisitCategory);
   });
   const cards = visits.filter(item => selectedVisitCategory === "todos" || item.group === selectedVisitCategory);
-  section.innerHTML = cards.map(item => {
+  const tourNote = selectedVisitCategory === "tours"
+    ? '<div class="card visit-card"><p>Horarios locales publicados, sujetos a disponibilidad del 5 al 8 de diciembre. Reservad para los cinco y confirmad si la ruta admite carrito.</p><p>Como referencia, podéis presupuestar <strong>20–30 € en total por los dos adultos</strong>, a razón de 10–15 € por adulto si os gusta el tour. Es orientativo y la aportación la decidís vosotros.</p><a class="text-link" href="https://support.guruwalk.com/portal/es/kb/articles/qu%C3%A9-es-un-free-tour-y-c%C3%B3mo-funciona-concepto-precio-y-aspecto-legal" target="_blank" rel="noopener">Cómo se paga un free tour</a></div>'
+    : "";
+  section.innerHTML = tourNote + cards.map(item => {
     const place = places[item.place];
     const info = item.info || place.source;
     return `<article class="card visit-card">
@@ -283,7 +309,7 @@ function renderMap(id) {
     + (p.phone ? phone(p.phone) : "");
 }
 function showView() {
-  const section = location.hash.slice(1).split("/")[0];
+  const [section, detail] = location.hash.slice(1).split("/");
   const active = tabs.includes(section) ? section : "plan";
   tabs.forEach(tab => { byId(tab).hidden = active !== tab; });
   document.querySelectorAll("[data-tab]").forEach(link => {
@@ -291,8 +317,11 @@ function showView() {
     else link.removeAttribute("aria-current");
   });
   if (active === "mapa") {
-    const place = location.hash.slice(1).split("/")[1];
-    renderMap(Object.prototype.hasOwnProperty.call(places, place) ? place : mappedPlace);
+    renderMap(Object.hasOwn(places, detail) ? detail : mappedPlace);
+  }
+  if (active === "visitas") {
+    selectedVisitCategory = Object.hasOwn(visitCategories, detail) ? detail : "todos";
+    renderVisits();
   }
   if (location.hash) byId(active).scrollIntoView({block:"start"});
 }
@@ -369,8 +398,9 @@ byId("visit-categories").innerHTML = Object.entries(visitCategories).map(([id,la
 byId("visit-categories").addEventListener("click", event => {
   const button = event.target.closest("[data-visit]");
   if (!button) return;
-  selectedVisitCategory = button.dataset.visit;
-  renderVisits();
+  const category = button.dataset.visit;
+  const hash = category === "todos" ? "#visitas" : "#visitas/" + category;
+  if (location.hash !== hash) location.hash = hash;
 });
 byId("share").addEventListener("click", share);
 window.addEventListener("hashchange", showView);
