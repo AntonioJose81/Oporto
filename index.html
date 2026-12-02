@@ -8,8 +8,8 @@
   <meta name="description" content="Guía de Navidad en Oporto. Planning, restaurantes y rutas en el móvil.">
   <title>Oporto en Navidad</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=visitas">
+  <script src="app.js?v=visitas" defer></script>
 </head>
 <body>
   <header class="top">
@@ -29,6 +29,7 @@
     <nav class="tabs" aria-label="Secciones de la guía">
       <a href="#plan" data-tab="plan">Planning</a>
       <a href="#descubrir" data-tab="descubrir">Descubrir</a>
+      <a href="#visitas" data-tab="visitas">Visitas</a>
       <a href="#mapa" data-tab="mapa">Mapa</a>
       <a href="#contactos" data-tab="contactos">Contactos</a>
     </nav>
@@ -56,6 +57,11 @@
           </div>
           <div id="discover-results" class="discover-results"></div>
           <div class="official-agenda"><a href="https://www.agenda-porto.pt/ciclo/programacao-de-natal-do-porto-1795080589720/" target="_blank" rel="noopener">Consultar la agenda municipal completa</a></div>
+        </section>
+        <section id="visitas" class="view" aria-labelledby="visits-title" hidden>
+          <div class="section-head"><h2 id="visits-title">Qué ver y hacer</h2><p>Horarios locales, entradas y rutas desde el apartamento.</p></div>
+          <div id="visit-categories" class="visit-categories" aria-label="Tipo de visita"></div>
+          <div id="visit-results" class="visit-results"></div>
         </section>
         <section id="mapa" class="view" aria-labelledby="map-title" hidden>
           <div class="section-head"><h2 id="map-title">Mapa y rutas</h2><p>Elige un sitio para verlo en el mapa o abrir el GPS.</p></div>

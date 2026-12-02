@@ -19,10 +19,19 @@ const places = {
   gallo: {name:"Gallo Grigio Forneria", address:"Travessa Bonjardim 24, Porto", phone:"+351 925 791 006", reserve:"https://gallogrigio.pt/forneria/", note:"Pizza napolitana. Confirmar horario del martes festivo."},
   lello: {name:"Livraria Lello", address:"Rua das Carmelitas 144, Porto", phone:"+351 22 200 2037", reserve:"https://livrarialello.pt/pt/como-visitar-a-livraria-lello", note:"A unos 16–18 minutos andando desde el apartamento. El interior no admite carritos."},
   bento: {name:"Estación de São Bento", address:"Praça de Almeida Garrett, Porto"},
-  se: {name:"Catedral de Oporto (Sé)", address:"Terreiro da Sé, Porto"},
+  se: {name:"Catedral de Oporto (Sé)", address:"Terreiro da Sé, Porto", source:"https://www.diocese-porto.pt/pt/catedral-do-porto/"},
   ribeira: {name:"Praça da Ribeira", address:"Praça da Ribeira, Porto", note:"La vuelta al apartamento es cuesta arriba. Calcula unos 30 minutos con carrito."},
   carlos: {name:"Praça de Carlos Alberto", address:"Praça de Carlos Alberto, Porto", source:"https://www.agenda-porto.pt/evento/0612-teleduendes-praca-carlos-alberto/"},
   cardosas: {name:"Praça das Cardosas", address:"Praça das Cardosas, Porto", source:"https://www.agenda-porto.pt/evento/0712-coros-pela-cidade/"},
+  barcoRibeira: {name:"Embarque de los Seis Puentes · Ribeira", address:"Cais da Ribeira, Porto", gps:"Cais da Ribeira, Porto", reserve:"https://www.cruzeiros-douro.pt/en/departures-from-porto/6-bridges-cruise", note:"El muelle tiene varios operadores. Revisa el puesto indicado en tu bono."},
+  barcoGaia: {name:"Embarque de los Seis Puentes · Gaia", address:"Cais de Gaia, Avenida de Diogo Leite, Vila Nova de Gaia", reserve:"https://www.cruzeiros-douro.pt/en/departures-from-porto/6-bridges-cruise", note:"Revisa el puesto de embarque indicado en tu bono."},
+  clerigos: {name:"Torre dos Clérigos", address:"Rua de São Filipe de Nery, Porto", phone:"+351 222 001 729", source:"https://www.visitportugal.com/en/content/torre-dos-clerigos", reserve:"https://loja.torredosclerigos.pt/products/bilhete-clerigos-2025-out-dez"},
+  morro: {name:"Jardim do Morro", address:"Jardim do Morro, Vila Nova de Gaia", source:"https://www.gaiacultura.pt/sitios/jardim-do-morro/"},
+  teleferico: {name:"Teleférico de Gaia · estación superior", address:"Teleférico de Gaia, Jardim do Morro, Vila Nova de Gaia", source:"https://gaiacablecar.com/es/precios-y-horarios/"},
+  cristal: {name:"Jardines del Palácio de Cristal", address:"Jardins do Palácio de Cristal, Rua de Dom Manuel II, Porto", source:"https://visitporto.travel/pt-PT/poi/5cd04b48f979e000016c560f"},
+  descobrimentos: {name:"World of Discoveries", address:"Rua de Miragaia 106, Porto", phone:"+351 220 439 770", source:"https://www.worldofdiscoveries.com/contacto/?lang=es"},
+  tranvia: {name:"Tranvía histórico · parada Infante", address:"Elétrico 1 Infante, Rua do Infante Dom Henrique, Porto", source:"https://stcp.pt/uploads/alteracoes-de-servico/1_Horarios_sentido_PasseioAlegre.pdf"},
+  guedes: {name:"Casa Guedes Rooftop", address:"Praça dos Poveiros 76, Porto", source:"https://casaguedes.pt/espacos/"},
   puente: {name:"Puente de Don Luis I · acceso superior", address:"Avenida Vimara Peres, Porto", gps:"Ponte Luís I, Avenida Vimara Peres, Porto"}
 };
 
@@ -35,7 +44,7 @@ const days = [
     {time:"Al anochecer", type:"Paseo", title:"Árbol de Navidad y luces de Aliados", place:"aliados", desc:"Paseo corto desde el apartamento. Si os queda energía, podéis seguir hasta el mercado de la Praça da Batalha."}
   ]},
   {day:"Domingo", date:"6 dic", title:"Teatro infantil y cabalgata", items:[
-    {time:"11:00", type:"Gratis", title:"Teatro infantil · Um Lugar Desconhecido", place:"cordoaria", desc:"En Largo do Amor de Perdição, cerca de Clérigos. La librería Lello queda al lado si preferís visitarla en ese hueco.", source:"https://www.agenda-porto.pt/en/evento/0612-um-lugar-desconhecido/"},
+    {time:"11:00", type:"Gratis", title:"Teatro infantil · Um Lugar Desconhecido", place:"cordoaria", desc:"En Largo do Amor de Perdição, cerca de Clérigos. Podéis cambiarlo por Lello o por el barco de las 10:30, sujeto a plazas. Consultad los detalles en Visitas.", source:"https://www.agenda-porto.pt/en/evento/0612-um-lugar-desconhecido/"},
     {time:"12:30", type:"Mesa propuesta", title:"Comer en Brasão Aliados", place:"brasao", desc:"Pedid mesa para cinco, trona y sitio para el carrito."},
     {time:"17:00", type:"Gratis", title:"Cabalgata · Natal em Movimento", place:"cordoaria", desc:"Sale del largo y termina en el árbol de Aliados. Lleva música en directo. En el punto de salida también hay una sala gratuita de regulación sensorial.", source:"https://www.agenda-porto.pt/evento/0612-natal-em-movimento/"}
   ]},
@@ -55,6 +64,8 @@ const routes = [
   {name:"Luces del centro", desc:"Apartamento · Mercado do Bolhão · Praça da Batalha · Aliados", start:"casa", end:"aliados", stops:["bolhao","batalha"], mode:"walking"},
   {name:"Lello y paseo hasta el río", desc:"Apartamento · Lello · São Bento · Sé · Ribeira. La bajada tiene pendientes.", start:"casa", end:"ribeira", stops:["lello","bento","se"], mode:"walking"},
   {name:"De la feria al acuario", desc:"Praça da Fantasia · SEA LIFE. Para el lunes, después de comer.", start:"fantasia", end:"acuario", mode:"driving"},
+  {name:"Miradores del Duero", desc:"São Bento · Sé · tablero superior del puente · Jardim do Morro.", start:"bento", end:"morro", stops:["se","puente"], mode:"walking"},
+  {name:"Del apartamento al embarque", desc:"Central Porto Haven · Cais da Ribeira. Unos 22–26 min a pie.", start:"casa", end:"barcoRibeira", mode:"walking"},
   {name:"Del garaje al apartamento", desc:"SiloAuto · Central Porto Haven. Unos 5 minutos a pie.", start:"silo", end:"casa", mode:"walking"}
 ];
 
@@ -63,6 +74,7 @@ const types = {
   taller: "Talleres",
   espectaculo: "Espectáculos",
   visitar: "Visitas y paseos",
+  barcos: "Paseos en barco",
   comer: "Comer y comprar"
 };
 
@@ -91,7 +103,16 @@ const discovery = [
   {kind:"comer", place:"musica"},
   {kind:"comer", place:"abadia"},
   {kind:"comer", place:"bom"},
-  {kind:"comer", place:"froiz", aliases:"supermercado compras cena cenas"}
+  {kind:"comer", place:"froiz", aliases:"supermercado compras cena cenas"},
+  {kind:"barcos", place:"barcoRibeira", aliases:"crucero barco duero seis puentes rabelo embarcadero"},
+  {kind:"barcos", place:"barcoGaia", aliases:"crucero barco duero seis puentes rabelo embarcadero"},
+  {kind:"visitar", place:"clerigos", aliases:"torre monumento"},
+  {kind:"visitar", place:"morro", free:true, aliases:"mirador jardín gaia"},
+  {kind:"visitar", place:"cristal", free:true, aliases:"parque infantil jardines"},
+  {kind:"visitar", place:"teleferico", aliases:"funicular cabina gaia"},
+  {kind:"visitar", place:"descobrimentos", aliases:"museo barco lluvia"},
+  {kind:"visitar", place:"tranvia", aliases:"tranvía eléctrico histórico foz"},
+  {kind:"comer", place:"guedes", aliases:"fritos petiscos croquetas rissóis bolinhos bacalao"}
 ];
 
 function searchKey(value) {
@@ -126,7 +147,61 @@ function renderDiscovery() {
   }).join("") : '<p>No hay resultados con esos filtros. Prueba otro término o día.</p>';
 }
 
-const tabs = ["plan", "descubrir", "mapa", "contactos"];
+const visitCategories = {
+  todos: "Todo",
+  barcos: "Barcos",
+  iconos: "Imprescindibles",
+  familia: "Con niños",
+  comer: "Petiscos"
+};
+
+const visits = [
+  {group:"barcos", place:"barcoRibeira", title:"Crucero de los Seis Puentes · Ribeira", hours:"Invierno · 10:00–12:00 y 14:00–16:00 · cada 30 min", cost:"50 min · 20 € adulto · 10 € de 4 a 12 · hasta 3 años gratis", desc:"La salida más directa desde el apartamento. El barco rabelo regresa al mismo muelle. Calcula 22–26 min a pie hasta la Ribeira.", hint:"Para el domingo 6, encaja la salida de las 10:30 en lugar del teatro, con margen para la comida y la cabalgata. Confirma la hora y si hay que plegar el carrito. El bono del operador que publica estos horarios se canjea en el muelle, sujeto a plazas.", bookingLabel:"Ver horarios y reservar", info:"https://www.cruzeiros-douro.pt/en/departures-from-porto/6-bridges-cruise"},
+  {group:"barcos", place:"barcoGaia", title:"Crucero de los Seis Puentes · Gaia", hours:"Invierno · 10:00–12:00 y 14:00–16:00 · cada 30 min", cost:"50 min · 18 € adulto · 9 € de 4 a 12 · hasta 3 años gratis", desc:"El mismo tipo de paseo desde la otra orilla, útil si ya estáis en Gaia. El bono se canjea en el muelle y la hora queda sujeta a plazas.", hint:"Desde el tablero superior del puente, podéis bajar desde Jardim do Morro en el teleférico. Mirad en el bono el puesto de embarque exacto.", bookingLabel:"Ver horarios y reservar"},
+  {group:"iconos", place:"bento", hours:"Vestíbulo de la estación · visita breve", cost:"Gratis · 13 min a pie", desc:"Los murales de azulejos están en el vestíbulo. Con niños, es una parada fácil para mirar los dibujos y seguir hacia la Sé."},
+  {group:"iconos", place:"lello", hours:"Todos los días · 09:00–19:00", cost:"Entrada con hora · 16–18 min a pie", desc:"La librería y su escalera están muy cerca de Clérigos. Hasta los 3 años inclusive la entrada es gratuita con justificante de edad.", hint:"No admiten carrito. Si vais los cinco, contad con llevar al bebé en brazos o en portabebés.", info:"https://livrarialello.pt/faqs/"},
+  {group:"iconos", place:"clerigos", hours:"Torre · 09:00–19:00 · museo hasta las 18:00", cost:"Billete Torre y Museo · 10 €", desc:"Una de las mejores vistas del centro. Para subir hay más de 200 escalones.", hint:"Con carrito, haría solo el exterior y la plaza, o subiría por turnos."},
+  {group:"iconos", place:"se", hours:"Interior en invierno · 09:00–17:30", cost:"Mirador exterior gratis · 18–21 min a pie", desc:"El Terreiro da Sé tiene vistas sobre los tejados. Podéis hacer solo la plaza exterior si vais justos o seguir desde allí hacia el puente.", hint:"Hay pendiente y adoquines. La catedral anuncia misa a las 11:00."},
+  {group:"iconos", place:"puente", title:"Puente de Don Luis I y Jardim do Morro", hours:"Paseo exterior · mejor con luz", cost:"Gratis · 20–23 min a pie hasta el acceso superior", desc:"Cruzad por el tablero superior y descansad en el jardín al llegar a Gaia, con vistas al Duero.", hint:"En el tablero superior circula el metro. Usad las zonas peatonales.", second:"morro", secondLabel:"Mapa del jardín"},
+  {group:"iconos", place:"ribeira", hours:"Paseo libre junto al río", cost:"Gratis · 22–26 min a pie hasta la Ribeira", desc:"El paseo de la orilla enlaza con los muelles del crucero. La vuelta al apartamento va cuesta arriba. Con carrito, calcula unos 30 min."},
+  {group:"familia", place:"teleferico", hours:"Horario de invierno · 10:00–18:00", cost:"Teleférico de pago · taquilla y tarifas oficiales", desc:"Une Jardim do Morro con Cais de Gaia. Puede servir para evitar la bajada a pie al muelle de Gaia.", hint:"El mapa abre la estación superior. Comprueba las condiciones del carrito en taquilla.", second:"barcoGaia", secondLabel:"Mapa del muelle de Gaia"},
+  {group:"familia", place:"cristal", hours:"Horario de invierno · 08:00–19:00", cost:"Entrada libre · parque infantil", desc:"Jardines, miradores sobre el Duero y zona de juegos. Una buena pausa al aire libre cuando os apetezca salir del centro."},
+  {group:"familia", place:"acuario", hours:"5–6 dic · 10:00–19:00 · 7–8 dic · 10:00–18:00", cost:"Papá Noel bucea a las 16:00 del 5 al 8 dic", desc:"Plan cubierto con carrito y cambiador. La entrada básica online publicada es de 19 € por adulto y 14 € por niño de 2 a 14 años.", hint:"Es el plan del lunes. Hay aparcamiento subterráneo junto a Castelo do Queijo.", info:"https://www.visitsealife.com/porto/encontrar/antes-de-visitar/horario-de-funcionamento/"},
+  {group:"familia", place:"descobrimentos", hours:"Fin de semana y festivo · 10:00–19:00 · última entrada 18:30", cost:"Plan cubierto de pago · sin horario publicado para el lunes", desc:"Museo interactivo en Miragaia, con un paseo corto en barco dentro del museo. Puede encajar el sábado, el domingo o el martes festivo si llueve.", hint:"El recorrido en barco tiene tramos poco iluminados. Preguntad por el carrito al llamar."},
+  {group:"familia", place:"tranvia", hours:"Desde Infante · a partir de las 10:00 · cada 20 min en horario diurno", cost:"Línea 1 · Infante a Passeio Alegre", desc:"Tranvía histórico por la ribera hasta Foz. Buen plan si les apetece montar en algo distinto y el río está movido.", hint:"Hay escalones para subir. Consulta el horario de invierno oficial y cuenta con plegar el carrito."},
+  {group:"comer", place:"brasao", title:"Croquetas y rissóis en Brasão Aliados", hours:"Comidas · 12:00–16:30", cost:"Petiscos · admite reserva", desc:"En la carta hay croquetas de bacalao, de carne y de camarón, además de rissóis. El «rissol picante do diabo» pica.", info:"https://brasao.pt/qr/aliados/Carta-PT.pdf#page=3"},
+  {group:"comer", place:"guedes", title:"Bolinhos de bacalao en Casa Guedes Rooftop", hours:"Desde las 12:00 · cocina hasta las 23:00", cost:"Por orden de llegada", desc:"Parada de mediodía para probar bolinhos de bacalao, rissóis de pernil o croquetas, en la Praça dos Poveiros.", hint:"Para una comida con mesa asegurada, mantened la reserva en Brasão."}
+];
+
+let selectedVisitCategory = "todos";
+
+function renderVisits() {
+  const section = byId("visit-results");
+  byId("visit-categories").querySelectorAll("button").forEach(button => {
+    button.setAttribute("aria-pressed", button.dataset.visit === selectedVisitCategory);
+  });
+  const cards = visits.filter(item => selectedVisitCategory === "todos" || item.group === selectedVisitCategory);
+  section.innerHTML = cards.map(item => {
+    const place = places[item.place];
+    const info = item.info || place.source;
+    return `<article class="card visit-card">
+      <p class="visit-meta">${visitCategories[item.group]}</p>
+      <h3>${item.title || place.name}</h3>
+      <p class="visit-meta">${item.hours}</p>
+      <p>${item.cost}</p>
+      <p>${item.desc}</p>
+      ${item.hint ? `<p class="visit-hint">${item.hint}</p>` : ""}
+      <div class="actions">${focusMap(item.place)}${gps(item.place)}
+      ${item.second ? `<a class="button" href="#mapa/${item.second}" data-place="${item.second}">${item.secondLabel}</a>` : ""}
+      ${place.phone ? phone(place.phone) : ""}
+      ${place.reserve ? external(place.reserve,item.bookingLabel || (item.group === "comer" ? "Reservar" : "Entradas")) : ""}
+      ${info && info !== place.reserve ? external(info,"Horario y detalles") : ""}
+      </div>
+    </article>`;
+  }).join("");
+}
+
+const tabs = ["plan", "descubrir", "visitas", "mapa", "contactos"];
 const byId = id => document.getElementById(id);
 const query = id => places[id].gps || places[id].address;
 const google = (action, params) => "https://www.google.com/maps/" + action + "/?" + new URLSearchParams({api:"1", ...params});
@@ -290,6 +365,13 @@ byId("discover-reset").addEventListener("click", () => {
   renderDiscovery();
   byId("discover-search").focus();
 });
+byId("visit-categories").innerHTML = Object.entries(visitCategories).map(([id,label]) => `<button class="button" type="button" data-visit="${id}">${label}</button>`).join("");
+byId("visit-categories").addEventListener("click", event => {
+  const button = event.target.closest("[data-visit]");
+  if (!button) return;
+  selectedVisitCategory = button.dataset.visit;
+  renderVisits();
+});
 byId("share").addEventListener("click", share);
 window.addEventListener("hashchange", showView);
 
@@ -297,5 +379,6 @@ renderDay();
 renderContacts();
 renderRoutes();
 renderDiscovery();
+renderVisits();
 refreshGpsLinks();
 showView();
