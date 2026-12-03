@@ -8,8 +8,9 @@
   <meta name="description" content="Guía de Navidad en Oporto. Planning, restaurantes y rutas en el móvil.">
   <title>Oporto en Navidad</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css?v=visitas">
-  <script src="app.js?v=freetours" defer></script>
+  <link rel="stylesheet" href="style.css?v=cerca">
+  <script src="app.js?v=cerca" defer></script>
+  <script src="restaurantes.js?v=cerca" defer></script>
 </head>
 <body>
   <header class="top">
@@ -31,6 +32,7 @@
       <a href="#descubrir" data-tab="descubrir">Descubrir</a>
       <a href="#visitas" data-tab="visitas">Visitas</a>
       <a href="#mapa" data-tab="mapa">Mapa</a>
+      <a href="#cerca" data-tab="cerca">Comer cerca</a>
       <a href="#contactos" data-tab="contactos">Contactos</a>
     </nav>
     <div class="layout">
@@ -77,6 +79,23 @@
           <h3 class="subheading">Todos los sitios</h3>
           <div id="places"></div>
         </section>
+        <section id="cerca" class="view" aria-labelledby="food-title" hidden>
+          <div class="section-head"><h2 id="food-title">Dónde comer cerca</h2><p>Restaurantes seleccionados en Oporto, Gaia y Matosinhos. Distancias en línea recta.</p></div>
+          <div class="filters nearby-controls">
+            <button type="button" class="button primary" id="food-locate">Usar mi ubicación</button>
+            <p id="food-location-status" role="status"></p>
+            <div class="filter-options">
+              <div><label for="food-origin">Zona de partida</label><select id="food-origin"></select></div>
+              <div><label for="food-radius">Distancia máxima</label><select id="food-radius"><option value="0.5">500 m</option><option value="1">1 km</option><option value="2" selected>2 km</option><option value="5">5 km</option><option value="10">10 km</option><option value="any">Cualquiera</option></select></div>
+              <div><label for="food-kind">Tipo de comida</label><select id="food-kind"></select></div>
+              <label class="food-check check" for="food-book"><input type="checkbox" id="food-book"> Admite reserva</label>
+            </div>
+          </div>
+          <p id="food-count" class="result-meta" role="status"></p>
+          <div id="food-results" class="discover-results"></div>
+          <div class="official-agenda"><a href="https://www.google.com/maps/search/?api=1&amp;query=restaurantes+cerca+de+m%C3%AD" target="_blank" rel="noopener">Buscar más restaurantes en Google Maps</a></div>
+          <p class="small food-source-note">Resúmenes de reseñas públicas consultadas el 4 de diciembre de 2026. Abre la fuente para ver opiniones nuevas y consulta el horario festivo antes de ir.</p>
+        </section>
         <section id="contactos" class="view" aria-labelledby="contact-title" hidden>
           <div class="section-head"><h2 id="contact-title">Contactos y reservas</h2><p>Restaurantes para comer. Las cenas son en el apartamento.</p></div>
           <div id="contacts"></div>
@@ -104,6 +123,7 @@
         </section>
         <section class="card shortcuts">
           <h2>A mano</h2>
+          <a href="#cerca"><span>Restaurantes cerca</span><small>Distancias, reseñas y reservas</small></a>
           <a href="#mapa/silo" data-place="silo"><span>Parking SiloAuto</span><small>24 h · bono 72 h por 50 €</small></a>
           <a href="#mapa" data-place="froiz"><span>Compra en Froiz</span><small>Sábado 09:00–22:00</small></a>
           <a href="#mapa" data-place="sensorial"><span>Sala de regulación sensorial</span><small>Largo do Amor de Perdição</small></a>

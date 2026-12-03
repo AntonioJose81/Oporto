@@ -227,7 +227,7 @@ function renderVisits() {
   }).join("");
 }
 
-const tabs = ["plan", "descubrir", "visitas", "mapa", "contactos"];
+const tabs = ["plan", "descubrir", "visitas", "mapa", "cerca", "contactos"];
 const byId = id => document.getElementById(id);
 const query = id => places[id].gps || places[id].address;
 const google = (action, params) => "https://www.google.com/maps/" + action + "/?" + new URLSearchParams({api:"1", ...params});
@@ -246,13 +246,16 @@ let selectedDay = 0;
 let mappedPlace = "casa";
 let noticeTimeout;
 
-function gpsUrl(id, travelmode, mapProvider = provider) {
+function directionsUrl(destination, travelmode, mapProvider = provider) {
   if (mapProvider === "apple") {
-    const params = new URLSearchParams({destination:query(id), mode:travelmode});
+    const params = new URLSearchParams({destination, mode:travelmode});
     if (travelmode === "walking") params.set("avoid", "stairs");
     return "https://maps.apple.com/directions?" + params;
   }
-  return google("dir", {destination:query(id), travelmode, dir_action:"navigate"});
+  return google("dir", {destination, travelmode, dir_action:"navigate"});
+}
+function gpsUrl(id, travelmode, mapProvider = provider) {
+  return directionsUrl(query(id), travelmode, mapProvider);
 }
 function gps(id, label = "GPS a pie", mode = "walking", style = "") {
   return `<a class="button ${style}" href="${gpsUrl(id, mode)}" data-gps="${id}" data-mode="${mode}">${label}</a>`;
