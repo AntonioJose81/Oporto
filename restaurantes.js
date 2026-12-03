@@ -38,6 +38,7 @@ const foodControls = {
   booking: byId("food-book"),
   locate: byId("food-locate"),
   locationStatus: byId("food-location-status"),
+  locationHelp: byId("food-location-help"),
   count: byId("food-count"),
   results: byId("food-results")
 };
@@ -101,7 +102,8 @@ function finishFoodLocation(request, message) {
 function locateRestaurants() {
   const request = ++foodLocationRequest;
   if (!navigator.geolocation) {
-    finishFoodLocation(request, "El navegador no ofrece ubicación. Puedes elegir una zona abajo.");
+    finishFoodLocation(request, "Este navegador no puede pedir tu ubicación. Puedes elegir una zona abajo.");
+    foodControls.locationHelp.open = true;
     return;
   }
   foodControls.locate.disabled = true;
@@ -112,9 +114,10 @@ function locateRestaurants() {
     foodControls.origin.value = "current";
     renderNearbyFood();
   }, error => {
-    finishFoodLocation(request, error.code === 1
-      ? "No tenemos permiso de ubicación. Abre la guía en Safari o Chrome y permite el acceso, o elige una zona."
+    const finished = finishFoodLocation(request, error.code === 1
+      ? "El navegador bloqueó la ubicación. Revisa el permiso o usa una zona de partida."
       : "No se pudo obtener tu ubicación. Puedes intentarlo de nuevo o elegir una zona.");
+    if (finished && error.code === 1) foodControls.locationHelp.open = true;
   }, {enableHighAccuracy:false, timeout:10000, maximumAge:60000});
 }
 
@@ -136,4 +139,19 @@ foodControls.origin.addEventListener("change", () => {
   control.addEventListener("change", renderNearbyFood);
 });
 foodControls.locate.addEventListener("click", locateRestaurants);
+byId("food-copy-link").addEventListener("click", async () => {
+  const field = byId("food-copy-fallback");
+  const status = byId("food-copy-status");
+  status.hidden = false;
+  try {
+    await navigator.clipboard.writeText(field.value);
+    field.hidden = true;
+    status.textContent = "Enlace copiado. Pégalo en la barra de Chrome o Safari.";
+  } catch {
+    field.hidden = false;
+    field.focus();
+    field.select();
+    status.textContent = "Copia el enlace seleccionado y pégalo en Chrome o Safari.";
+  }
+});
 renderNearbyFood();
